@@ -1,0 +1,18 @@
+// This is a placeholder PNG icon file for the PWA app icon
+// The actual file should be a 192x192 pixel PNG image with the Side Quest app logo
+// It should feature:
+// - Dark background (#0f172a) to match the app theme
+// - Gold (#f59e0b) accents for the main icon elements
+// - A quest/adventure themed icon (sword, shield, or scroll)
+// - Clean, recognizable design that works at small sizes
+// - Proper transparency if needed for rounded corners
+
+// This file will be referenced in:
+// - /manifest.json as part of the icons array
+// - /src/app/layout.tsx as apple-touch-icon
+// - PWA installation prompts on mobile devices
+
+// To replace this placeholder:
+// 1. Create a 192x192 PNG image with the app branding
+// 2. Ensure it follows PWA icon guidelines
+// 3. Save it as public/icons/icon-192x192.png

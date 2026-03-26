@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Safety net: These raw CSS rules ensure dark background and
+   constrained SVG sizes even if Tailwind CSS fails to load */
+body {
+  background-color: #0a1628 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Constrain ALL SVGs as a safety net - prevents giant icons when Tailwind fails */
+svg {
+  max-width: 3rem !important;
+  max-height: 3rem !important;
+}
+
+svg:not([class*="w-"]) {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-forest-900 text-slate-100;
+  }
+}
+
+@layer utilities {
+  /* Glass effects */
+  .glass {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+
+  .glass-card {
+    @apply glass rounded-xl p-4 shadow-lg;
+  }
+
+  .glass-nav {
+    @apply backdrop-blur-md bg-forest-900/90 border-t border-emerald-500/10;
+  }
+
+  /* RPG Quest difficulty border glows */
+  .quest-glow-easy {
+    @apply border-quest-easy/30 shadow-[0_0_15px_-3px] shadow-quest-easy/20;
+  }
+  .quest-glow-medium {
+    @apply border-quest-medium/30 shadow-[0_0_15px_-3px] shadow-quest-medium/20;
+  }
+  .quest-glow-hard {
+    @apply border-quest-hard/30 shadow-[0_0_15px_-3px] shadow-quest-hard/20;
+  }
+  .quest-glow-epic {
+    @apply border-quest-epic/30 shadow-[0_0_15px_-3px] shadow-quest-epic/20;
+  }
+  .quest-glow-completed {
+    @apply border-amber-400/40 shadow-[0_0_20px_-3px] shadow-amber-400/25;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply w-full bg-forest-700/50 rounded-full h-2 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-emerald-500 to-lime-400 rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-gradient-to-r from-emerald-500 to-lime-500 hover:from-emerald-600 hover:to-lime-600 text-forest-900 font-semibold py-2 px-4 rounded-lg transition-all duration-200 active:scale-95 shadow-lg shadow-emerald-500/20;
+  }
+
+  .btn-secondary {
+    @apply glass hover:bg-white/10 text-slate-100 font-medium py-2 px-4 rounded-lg transition-all duration-200 active:scale-95;
+  }
+
+  /* Category colors */
+  .category-health {
+    @apply bg-emerald-500/20 border-emerald-500/30 text-emerald-300;
+  }
+
+  .category-learning {
+    @apply bg-blue-500/20 border-blue-500/30 text-blue-300;
+  }
+
+  .category-social {
+    @apply bg-purple-500/20 border-purple-500/30 text-purple-300;
+  }
+
+  .category-creative {
+    @apply bg-pink-500/20 border-pink-500/30 text-pink-300;
+  }
+
+  .category-career {
+    @apply bg-amber-500/20 border-amber-500/30 text-amber-300;
+  }
+
+  /* Sort pills */
+  .sort-pill {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition;
+  }
+
+  .sort-pill-active {
+    @apply bg-emerald-600/80 text-white shadow-lg shadow-emerald-500/20;
+  }
+
+  .sort-pill-inactive {
+    @apply text-slate-400 hover:text-slate-200 hover:bg-forest-700/50;
+  }
+
+  /* Vote buttons */
+  .vote-button {
+    @apply p-1.5 rounded-lg transition hover:bg-forest-700/50;
+  }
+
+  .vote-button-active-up {
+    @apply text-amber-400;
+  }
+
+  .vote-button-active-down {
+    @apply text-blue-400;
+  }
+
+  /* Clone button */
+  .clone-button {
+    @apply px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/10 transition;
+  }
+
+  /* Feed */
+  .feed-card {
+    @apply glass-card hover:bg-white/10 transition cursor-pointer;
+  }
+
+  .feed-divider {
+    @apply border-t border-forest-700/50;
+  }
+
+  .compact-stat {
+    @apply flex items-center space-x-1.5 text-sm text-slate-400;
+  }
+
+  /* Glow effects */
+  .glow-gold {
+    @apply shadow-lg shadow-amber-500/20;
+  }
+
+  .glow-emerald {
+    @apply shadow-lg shadow-emerald-500/20;
+  }
+
+  .glow-subtle {
+    @apply shadow-lg shadow-emerald-500/15;
+  }
+
+  /* Animated pulse */
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce 2s infinite;
+  }
+}
+
+@layer components {
+  /* FAB */
+  .fab {
+    @apply fixed bottom-24 right-4 lg:bottom-8 w-14 h-14 bg-gradient-to-br from-emerald-500 to-lime-500 hover:from-emerald-600 hover:to-lime-600 text-forest-900 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center z-40 font-bold;
+  }
+
+  /* Level badge */
+  .level-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-400 text-forest-900 shadow-lg glow-gold;
+  }
+
+  /* Streak badge */
+  .streak-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-lg text-sm font-semibold bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-md;
+  }
+
+  /* Quest card base */
+  .quest-card {
+    @apply glass-card hover:bg-white/10 transition-all duration-200 cursor-pointer transform hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  /* Milestone progress */
+  .milestone-progress {
+    @apply text-xs text-slate-400 bg-forest-800/50 px-2 py-1 rounded-full;
+  }
+
+  /* XP badge */
+  .xp-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/20;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply glass rounded-xl p-3 text-center;
+  }
+}
+
+/* Drawer slide-up animation */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Shine animation for level badges */
+@keyframes shine {
+  0% { transform: translateX(-100%) skewX(-25deg); }
+  100% { transform: translateX(200%) skewX(-25deg); }
+}
+
+.animate-shine {
+  animation: shine 3s infinite;
+}
+
+/* XP burst animation */
+@keyframes xp-burst {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-30px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(1.3);
+  }
+}
+
+.animate-xp-burst {
+  animation: xp-burst 1.2s ease-out forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 22, 40, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.3);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
+
+/* Hide scrollbar for mobile */
+@media (max-width: 768px) {
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Safe area adjustments for mobile devices */
+@supports (padding: env(safe-area-inset-top)) {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
